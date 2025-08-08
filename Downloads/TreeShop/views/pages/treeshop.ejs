@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TreeShop</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<%- include('../partials/header') %>
+
+<main class="container">
+  <h1>🌳 Tree Shop</h1>
+
+  <% if (error) { %>
+    <div class="error"><%= error %></div>
+  <% } %>
+
+  <section class="form-section">
+    <h2>Add New Tree</h2>
+    <form action="/add" method="POST" class="tree-form">
+      <input type="text" name="treename" placeholder="Tree Name" required>
+      <input type="text" name="description" placeholder="Description" required>
+      <input type="text" name="image" placeholder="Image URL (optional)">
+      <div>
+        <button type="submit">Add Tree</button>
+        <a href="/reset" onclick="return confirm('Are you sure you want to delete all trees?')">Reset All</a>
+      </div>
+    </form>
+  </section>
+
+  <section class="list-section">
+    <h2>All Trees</h2>
+    <div class="tree-list">
+      <% if (trees.length === 0) { %>
+        <p>No trees yet. Add one!</p>
+      <% } %>
+      <% trees.forEach(function(tree) { %>
+        <div class="tree-card">
+          <% if (tree.image) { %>
+            <img src="<%= tree.image %>" alt="<%= tree.treename %>">
+          <% } else { %>
+            <div class="placeholder">No Image</div>
+          <% } %>
+          <h3><%= tree.treename %></h3>
+          <p><%= tree.description %></p>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>
+</body>
+</html>
